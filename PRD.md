@@ -55,6 +55,16 @@ Users enter the following information:
 
 ### 3.2 Net Worth Calculation
 **Formula for each year:**
+
+**Year 0 (Partial Year until next birthday):**
+```
+Fraction = days_remaining / 365
+Contributions = annual_contribution * fraction
+Return = annual_return_rate * fraction
+Growth = (balance + contributions) * (1 + return)
+```
+
+**Year 1+ (Full years):**
 ```
 Net Worth = 401k Balance + HSA Balance + Robinhood Investments
 
@@ -65,18 +75,30 @@ Where:
 - Robinhood grows by: (previous_balance + annual_contribution) * (1 + return_rate%)
 ```
 
+**Example:**
+- Today: Jan 22, 2026 (Age 28)
+- Birthday: Feb 27, 2026 (Age 29)
+- Days remaining: ~36 days = 0.099 year fraction
+- Year 0: Partial growth for 36 days at prorated return
+- Year 1: Full growth from Feb 27, 2026 to Feb 26, 2027 (Age 29)
+- Year 2+: Full years continuing from each birthday
+
 **Key Assumptions:**
 - Salary increases linearly (raise applied each year)
 - 401k employer match calculated as: salary * employer_match_percentage
 - All investments grow at the same constant annual return rate
+- Projections align with birthday dates for accuracy
 - No withdrawals, only contributions
 - No inflation adjustment (optional future feature)
 
 ### 3.3 Projection Engine
-- Calculate net worth from current age to age 70 (fixed cap)
+- Calculate net worth from next birthday to age 70 (fixed cap)
+- Year 0: Partial year calculation (pro-rata) until next birthday
+- Year 1+: Full year calculations starting from next birthday
 - Generate year-by-year projection data
 - Display milestone ages (40, 50, 60, 65)
 - Support scenario editing (adjust assumptions without saving to profile)
+- Birthday-aligned projections for accuracy
 
 ### 3.4 Visualization
 **Primary:** Net worth growth curve

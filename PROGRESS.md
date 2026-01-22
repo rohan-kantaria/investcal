@@ -308,10 +308,10 @@
 | Phase 5 | 2 | 2 | 0 | 0 |
 | Phase 6 | 3 | 3 | 0 | 0 |
 | Phase 7 | 1 | 1 | 0 | 0 |
-| Phase 8 | 4 | 4 | 0 | 0 |
-| **TOTAL** | **20** | **20** | **0** | **0** |
+| Phase 8 | 5 | 5 | 0 | 0 |
+| **TOTAL** | **21** | **21** | **0** | **0** |
 
-**Overall Progress:** 100% (20/20 tasks) - MVP + ENHANCEMENTS COMPLETE!
+**Overall Progress:** 100% (21/21 tasks) - MVP + ENHANCEMENTS COMPLETE!
 
 ---
 
@@ -329,6 +329,8 @@
 | 2026-01-22 | JSON for initial storage | Simple, no external DB needed for MVP |
 | 2026-01-22 | Streamlit for UI | Fast Python-based development, built-in charts |
 | 2026-01-22 | Constant 10% return rate (default) | Simplifies initial MVP, user-configurable |
+| 2026-01-22 | Birthday-aligned projections | More accurate financial planning, aligns with actual age milestones |
+| 2026-01-22 | Partial year pro-rata calculations | Captures all investment growth, no days/money wasted |
 
 ---
 
@@ -407,6 +409,33 @@
 - Salary remains tracked for employer match calculations and in YearlyProjection
 - Net worth now reflects true investment assets only
 - More accurate representation of actual wealth accumulation
+
+---
+
+### Task 8.5: Birthday-Aligned Projections with Partial Year Calculations
+**Status:** ✅ Completed  
+**Description:** Align projections with actual birthday dates and calculate partial year growth  
+**Files:** `src/core/calculator.py`  
+**Acceptance Criteria:**
+- [x] Projections start from next birthday (not today)
+- [x] Year 0 includes partial year growth until next birthday
+- [x] Contributions pro-rated for partial year (e.g., 11 months = 11/12 contributions)
+- [x] Return rate pro-rated for partial year (e.g., 10% * 0.92 for partial year)
+- [x] Year 1+ start full years from birthday
+- [x] Milestone ages calculated from birthday alignment
+- [x] Formula handles edge cases (birthday in different year)
+
+**Completed:** 2026-01-22  
+**Notes:** 
+- Added `_get_next_birthday()` method to calculate exact next birthday
+- Added `_get_year_fraction_to_next_birthday()` to calculate days remaining / 365
+- Updated `calculate_yearly_projection()` to handle 3-case logic:
+  - Year 0: Partial year with pro-rata growth
+  - Year 1: First full year with salary raise applied
+  - Year 2+: Subsequent full years
+- Example: User turning 29 on Feb 27, 2026 gets ~36 days of growth in Year 0, then full years from age 29
+- More accurate financial projections aligned with actual birthday dates
+- No money wasted or skipped
 
 ---
 

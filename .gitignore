@@ -50,6 +50,9 @@ Pipfile.lock
 *.sqlite
 *.sqlite3
 
+# User profile data (local storage)
+data/profiles/*.json
+
 # Logs
 *.log
 logs/
