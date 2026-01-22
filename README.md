@@ -120,7 +120,25 @@ Click **"View Projection"** to see:
 
 ## Calculation Formula
 
-Each year, the following formula is applied:
+### Birthday-Aligned Projections
+
+Projections start from your **next birthday** (not today), ensuring accurate age-aligned financial planning.
+
+#### Year 0: Partial Year (Until Next Birthday)
+
+```
+Days Remaining = next_birthday - today
+Year Fraction = days_remaining / 365
+Contributions (pro-rated) = annual_contribution * year_fraction
+Return Rate (pro-rated) = annual_return_rate * year_fraction
+
+Growth Calculation:
+  new_401k = (balance_401k + (contribution_401k * fraction) + (employer_match * fraction)) * (1 + prorated_return)
+  new_hsa = (balance_hsa + (contribution_hsa * fraction)) * (1 + prorated_return)
+  new_robinhood = (balance_robinhood + (contribution_robinhood * fraction)) * (1 + prorated_return)
+```
+
+#### Year 1+: Full Years (From Birthday to Birthday)
 
 ```
 Salary Growth:
@@ -142,9 +160,32 @@ Total Net Worth (Investments Only):
   [Note: Annual salary NOT included in net worth]
 ```
 
-**Key Formula Updates (Enhancements):**
+### Example: Birthday-Aligned Timeline
+
+**Input:** Birthday Feb 27, 1997 | Today: Jan 22, 2026 (Age 28)
+```
+Next Birthday: Feb 27, 2026 (Age 29)
+Days Remaining: 36 days
+Year Fraction: 0.099
+
+Year 0: Jan 22 - Feb 26, 2026 (partial, age 28)
+  - Growth applied for 36 days at 10% * 0.099 = 0.99%
+  - Contributions: 1% of annual amounts
+
+Year 1: Feb 27, 2026 - Feb 26, 2027 (full, age 29)
+  - Growth applied for full 365 days at 10%
+  - Contributions: 100% of annual amounts
+
+Year 2: Feb 27, 2027 - Feb 26, 2028 (full, age 30)
+  - Continues birthday-to-birthday...
+```
+
+**Key Formula Features:**
+- ✅ **Birthday-Aligned** - Projections align with actual birthday dates
+- ✅ **Partial Year Accuracy** - No growth skipped, captures all days
+- ✅ **Pro-rated Contributions** - Contributions match time period
 - ✅ **Age 70 Cap** - Projections end exactly at age 70
-- ✅ **Robinhood Contributions** - Annual contributions now included in Robinhood growth
+- ✅ **Robinhood Contributions** - Annual contributions included in growth
 - ✅ **Accurate Net Worth** - Only investment accounts counted, not annual salary
 
 ## Example Scenarios
